@@ -1,6 +1,6 @@
 {
   "name": "actions_upload_file_to_release_assets",
-  "version": "1.0.19",
+  "version": "1.0.20",
   "description": "Create a GitHub Release and upload files to its assets",
   "main": "dist/index.js",
   "scripts": {
