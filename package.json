@@ -1,5 +1,5 @@
 {
-  "name": "actions_upload_file_to_release_assets",
+  "name": "@0xdevelop/actions_upload_file_to_release_assets",
   "version": "1.0.20",
   "description": "Create a GitHub Release and upload files to its assets",
   "main": "dist/index.js",
@@ -16,6 +16,9 @@
   },
   "homepage": "https://github.com/0xdevelop/actions_upload_file_to_release_assets",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
     "@actions/core": "^1.11.1",
     "@actions/github": "^6.0.1",
