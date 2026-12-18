@@ -1,5 +1,4 @@
-import * as glob from "glob";
-import { statSync, readFileSync } from "fs";
+import { readFileSync } from "fs";
 
 export interface Config {
   github_token: string;
@@ -65,15 +64,6 @@ export const parseConfig = (env: Env): Config => {
     input_append_body: env.INPUT_APPEND_BODY == "true",
   };
 };
-
-export const paths = (patterns: string[]): string[] => {
-  return patterns.reduce((acc: string[], pattern: string): string[] => {
-    return acc.concat(
-      glob.sync(pattern).filter((path) => statSync(path).isFile())
-    );
-  }, []);
-};
-
 
 export const isTag = (ref: string): boolean => {
   return ref.startsWith("refs/tags/");

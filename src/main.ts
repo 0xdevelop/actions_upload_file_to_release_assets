@@ -8,8 +8,6 @@ import { getOctokit } from "@actions/github";
 import { setFailed, setOutput } from "@actions/core";
 import {findFilesToUpload} from './search'
 import * as core from '@actions/core'
-import { GitHub, getOctokitOptions } from "@actions/github/lib/utils";
-
 import { env } from "process";
 import {getInputs} from "./input-helper";
 import {NoFileOptions} from "./constants";
@@ -34,7 +32,7 @@ async function run() {
     const gh = getOctokit(config.github_token, {
       //new oktokit(
       throttle: {
-        onRateLimit: (retryAfter, options) => {
+        onRateLimit: (retryAfter: number, options: { method: string; url: string; request: { retryCount: number } }) => {
           console.warn(
             `Request quota exhausted for request ${options.method} ${options.url}`
           );
@@ -44,7 +42,7 @@ async function run() {
             return true;
           }
         },
-        onAbuseLimit: (retryAfter, options) => {
+        onAbuseLimit: (_retryAfter: number, options: { method: string; url: string }) => {
           // does not retry, only logs a warning
           console.warn(
             `Abuse detected for request ${options.method} ${options.url}`
@@ -122,7 +120,7 @@ async function run() {
 
 
   } catch (error) {
-    setFailed(error.message);
+    setFailed(error instanceof Error ? error.message : String(error));
   }
 }
 

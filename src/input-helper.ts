@@ -1,5 +1,5 @@
 import * as core from '@actions/core'
-import {Inputs} from './constants'
+import {Inputs, NoFileOptions} from './constants'
 import {UploadInputs} from './upload-inputs'
 
 /**
@@ -9,10 +9,16 @@ export function getInputs(): UploadInputs {
   const name = core.getInput(Inputs.FileName)
   const path = core.getInput(Inputs.Path, {required: true})
 
-  const inputs = {
+  const ifNoFilesFound = core.getInput('fail_on_unmatched_files') === 'true'
+    ? NoFileOptions.error
+    : NoFileOptions.warn
+
+  const inputs: UploadInputs = {
     artifactName: name,
     searchPath: path,
-  } as UploadInputs
+    ifNoFilesFound,
+    retentionDays: 0,
+  }
 
 
   return inputs

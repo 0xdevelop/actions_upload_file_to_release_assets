@@ -1,8 +1,7 @@
-import fetch from "node-fetch";
 import { GitHub } from "@actions/github/lib/utils";
 import { Config, isTag, releaseBody } from "./util";
-import { statSync, readFileSync } from "fs";
-import { getType } from "mime";
+import { readFileSync, statSync } from "fs";
+import mime from "mime";
 import { basename } from "path";
 
 type GitHub = InstanceType<typeof GitHub>;
@@ -11,7 +10,6 @@ export interface ReleaseAsset {
   name: string;
   mime: string;
   size: number;
-  data: Buffer;
 }
 
 export interface Release {
@@ -128,12 +126,11 @@ export const asset = (path: string): ReleaseAsset => {
     name: basename(path),
     mime: mimeOrDefault(path),
     size: statSync(path).size,
-    data: readFileSync(path),
   };
 };
 
 export const mimeOrDefault = (path: string): string => {
-  return getType(path) || "application/octet-stream";
+  return mime.getType(path) || "application/octet-stream";
 };
 
 export const upload = async (
@@ -144,7 +141,7 @@ export const upload = async (
   currentAssets: Array<{ id: number; name: string }>
 ): Promise<any> => {
   const [owner, repo] = config.github_repository.split("/");
-  const { name, size, mime, data: body } = asset(path);
+  const { name, size, mime: mimeType } = asset(path);
   const currentAsset = currentAssets.find(
     ({ name: currentName }) => currentName == name
   );
@@ -162,11 +159,11 @@ export const upload = async (
   const resp = await fetch(endpoint, {
     headers: {
       "content-length": `${size}`,
-      "content-type": mime,
+      "content-type": mimeType,
       authorization: `token ${config.github_token}`,
     },
     method: "POST",
-    body,
+    body: new Uint8Array(readFileSync(path)),
   });
   const json = await resp.json();
   if (resp.status !== 201) {
@@ -271,7 +268,8 @@ export const release = async (
     });
     return release.data;
   } catch (error) {
-    if (error.status === 404) {
+    const status = (error as { status?: number }).status;
+    if (status === 404) {
       const tag_name = tag;
       const name = config.input_name || tag;
       const body = releaseBody(config);
@@ -301,10 +299,14 @@ export const release = async (
         return release.data;
       } catch (error) {
         // presume a race with competing metrix runs
+        const failed = error as {
+          status?: number;
+          response?: { data?: { errors?: unknown } };
+        };
         console.log(
           `⚠️ GitHub release failed with status: ${
-            error.status
-          }\n${JSON.stringify(error.response.data.errors)}\nretrying... (${
+            failed.status
+          }\n${JSON.stringify(failed.response?.data?.errors)}\nretrying... (${
             maxRetries - 1
           } retries remaining)`
         );

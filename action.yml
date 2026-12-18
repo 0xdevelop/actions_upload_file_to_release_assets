@@ -1,7 +1,7 @@
-# https://help.github.com/en/articles/metadata-syntax-for-github-actions
-name: "upload_github_release_assets_action"
-description: "Github Action for creating Github Releases upload"
-author: "george012"
+# https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+name: "actions_upload_file_to_release_assets"
+description: "Create a GitHub Release and upload files to its assets"
+author: "0xdevelop"
 inputs:
   body:
     description: "Note-worthy description of changes in release"
@@ -22,13 +22,13 @@ inputs:
     description: "Identify the release as a prerelease. Defaults to false"
     required: false
   filename:
-    description: 'Artifact name'
-    default: 'artifact'
+    description: "Artifact name"
+    default: "artifact"
   path:
-    description: 'A file, directory or wildcard pattern that describes what to upload'
+    description: "A file, directory or wildcard pattern that describes what to upload"
     required: true
   fail_on_unmatched_files:
-    description: "Fails if any of the `files` globs match nothing. Defaults to false"
+    description: "Fails if the path glob matches nothing. Defaults to false"
     required: false
   repository:
     description: "Repository to make releases against, in <owner>/<repo> format"
@@ -49,8 +49,6 @@ inputs:
   append_body:
     description: "Append to existing body instead of overwriting it. Default is false."
     required: false
-env:
-  "GITHUB_TOKEN": "As provided by Github Actions"
 outputs:
   url:
     description: "URL to the Release HTML Page"
@@ -59,9 +57,9 @@ outputs:
   upload_url:
     description: "URL for uploading assets to the release"
   assets:
-    description: "JSON array containing information about each uploaded asset, in the format given [here](https://docs.github.com/en/rest/reference/repos#upload-a-release-asset--code-samples) (minus the `uploader` field)"
+    description: "JSON array containing information about each uploaded asset"
 runs:
-  using: "node16"
+  using: "node24"
   main: "dist/index.js"
 branding:
   color: "green"

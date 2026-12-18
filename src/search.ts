@@ -1,4 +1,3 @@
-// @ts-ignore
 import * as glob from '@actions/glob'
 import * as path from 'path'
 import {debug, info} from '@actions/core'
