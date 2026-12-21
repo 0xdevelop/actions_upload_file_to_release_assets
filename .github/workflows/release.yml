@@ -39,6 +39,9 @@ jobs:
   Build:
     runs-on: ubuntu-latest
     needs: Release
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: CheckOut
         uses: actions/checkout@v7
