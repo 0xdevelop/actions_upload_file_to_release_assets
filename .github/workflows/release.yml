@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  release:
+  Release:
     runs-on: ubuntu-latest
     outputs:
       UPLOAD_URL: ${{ steps.stepCreateRelease.outputs.upload_url }}
@@ -38,7 +38,7 @@ jobs:
 
   Build:
     runs-on: ubuntu-latest
-    needs: release
+    needs: Release
     steps:
       - name: CheckOut
         uses: actions/checkout@v7
@@ -72,7 +72,7 @@ jobs:
 
   RemoveOldRelease:
     runs-on: ubuntu-latest
-    needs: Publish
+    needs: Build
     steps:
       - name: CheckOut
         uses: actions/checkout@v7
