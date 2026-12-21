@@ -184,7 +184,7 @@ function git_handle_push() {
 
     gen_changelog_if_possible \
     && gen_dist \
-    && git add -- "${VersionFile}" "dist/index.js" "changelog/${NEXT_VERSION}.md" \
+    && git add . \
     && git commit -m "Release:--: v${next_version_no}_$(date -u +"%Y-%m-%d_%H:%M:%S")"_"UTC" \
     && git tag v${next_version_no} \
     && git tag -f latest v${next_version_no} \

@@ -1,6 +1,6 @@
 {
   "name": "@0xdevelop/actions_upload_file_to_release_assets",
-  "version": "1.0.24",
+  "version": "1.0.25",
   "description": "Create a GitHub Release and upload files to its assets",
   "main": "dist/index.js",
   "scripts": {
