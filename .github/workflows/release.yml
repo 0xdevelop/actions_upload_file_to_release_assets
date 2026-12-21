@@ -60,11 +60,6 @@ jobs:
           chmod a+x ./build.sh \
           && bash ./build.sh
 
-      - name: Upload binaries
-        uses: 0xdevelop/actions_upload_file_to_release_assets@latest
-        with:
-          path: ./dist/index.js
-
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
